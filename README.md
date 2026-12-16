@@ -1,4 +1,4 @@
-# DataPrep Engine
+# Data Cleaning Automation
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-4479A1)
