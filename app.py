@@ -121,7 +121,21 @@ L2 12L9.3 9.3Z"/>
 </svg>
 """
 
+def render_data_preview(df):
 
+    table = df.head(5).to_html(
+        index=False,
+        border=0,
+        escape=True,
+        na_rep="—"
+    )
+
+    st.markdown(
+        '<div class="data-preview">'
+        + table
+        + '</div>',
+        unsafe_allow_html=True
+    )
 def render_header(page):
 
     left, right = st.columns([1.2, 1])
