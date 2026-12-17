@@ -1,0 +1,581 @@
+
+/* =========================================
+   CLEANSOURCE - DESIGN SYSTEM
+   ========================================= */
+
+:root {
+    --primary: #103E46;
+    --accent: #359D8D;
+    --mint: #B9EFDF;
+    --blue: #DDEFF8;
+    --muted: #526E80;
+    --border: #BCDDE3;
+    --white: #FFFFFF;
+}
+
+
+/* APPLICATION BACKGROUND */
+
+.stApp {
+    background: #F1F7FA;
+    color: var(--primary);
+}
+
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+[data-testid="stSidebar"] {
+    display: none;
+}
+
+#MainMenu {
+    visibility: hidden;
+}
+
+footer {
+    visibility: hidden;
+}
+
+
+/* MAIN WORKSPACE */
+
+.block-container {
+    max-width: 1440px;
+    margin: 24px auto;
+    padding: 36px 42px !important;
+
+    background: linear-gradient(
+        120deg,
+        #EAF8F5 0%,
+        #E8F5F8 45%,
+        #DDEFF9 100%
+    );
+
+    border: 1px solid #BBDDE4;
+    border-radius: 36px;
+}
+
+
+/* BRAND */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 12px;
+}
+
+.brand-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+
+    background: linear-gradient(
+        135deg, #BAF3DE, #BDE7F8
+    );
+}
+
+.brand-name {
+    font-size: 38px;
+    font-weight: 750;
+    letter-spacing: -1.8px;
+    color: #103E46;
+}
+
+.brand-name span {
+    color: #246F65;
+}
+
+
+/* TYPOGRAPHY */
+
+h1, h2, h3, h4 {
+    color: #103E46 !important;
+    letter-spacing: -0.6px;
+}
+
+.subtitle {
+    color: #526E80;
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+.section-heading h3 {
+    margin: 0;
+    padding: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+
+/* PROGRESS INDICATOR */
+
+.progress-track {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 12px;
+    margin-bottom: 20px;
+}
+
+.progress-step {
+    min-width: 65px;
+    text-align: center;
+    color: #526E80;
+    font-size: 14px;
+}
+
+.step-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid #9ECBD1;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 6px;
+    font-weight: 600;
+}
+
+.progress-step.active {
+    color: #103E46;
+    font-weight: 700;
+}
+
+.progress-step.active .step-circle {
+    background: #9AEBCF;
+    border-color: #9AEBCF;
+}
+
+.progress-step.complete .step-circle {
+    background: #B8EEE3;
+    color: #18786D;
+}
+
+.progress-line {
+    height: 1px;
+    width: 52px;
+    background: #91BEC5;
+    margin-top: 19px;
+}
+
+
+/* PANELS */
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid #BCDDE3;
+    border-radius: 22px;
+}
+
+
+/* METRIC CARDS */
+
+[data-testid="stMetric"] {
+
+    background: linear-gradient(
+        135deg, #F2FAF8, #E5F3FA
+    );
+
+    border: 1px solid #C4E0E5;
+    border-radius: 15px;
+    padding: 16px;
+    min-height: 104px;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #526E80;
+    font-size: 14px;
+}
+
+[data-testid="stMetricValue"] {
+    color: #103E46;
+    font-weight: 700;
+    font-size: 27px;
+}
+
+
+/* UPLOAD AREA */
+
+[data-testid="stFileUploaderDropzone"] {
+    background: #FFFFFF !important;
+    border: 2px dashed #9DCDD1;
+    border-radius: 22px;
+    padding: 34px;
+}
+
+.format-chip {
+    display: inline-block;
+    padding: 8px 16px;
+    margin: 5px;
+    border: 1px solid #B8DCE2;
+    background: #FFFFFF;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #246F65;
+}
+
+
+/* WHITE BUTTONS */
+
+.stButton > button,
+.stDownloadButton > button,
+[data-testid="stFileUploader"] button {
+
+    background: #FFFFFF !important;
+    color: #103E46 !important;
+    border: 1px solid #BCDDE3 !important;
+    border-radius: 13px;
+    min-height: 46px;
+    font-weight: 600;
+    transition: all 0.18s ease;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover,
+[data-testid="stFileUploader"] button:hover {
+
+    background: #EAF8F5 !important;
+    border-color: #359D8D !important;
+    color: #246F65 !important;
+}
+
+.stButton > button:disabled,
+.stDownloadButton > button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* PRIMARY GRADIENT BUTTONS */
+
+button[kind="primary"],
+[data-testid="stBaseButton-primary"] {
+
+    background: linear-gradient(
+        110deg, #A8EDD3, #A9DFF1
+    ) !important;
+
+    color: #103E46 !important;
+    border: 1px solid #93D6D2 !important;
+    font-weight: 700 !important;
+}
+
+button[kind="primary"]:hover,
+[data-testid="stBaseButton-primary"]:hover {
+
+    background: linear-gradient(
+        110deg, #92E5C5, #94D5EB
+    ) !important;
+
+    border-color: #359D8D !important;
+}
+
+
+/* WHITE DROPDOWNS */
+
+[data-baseweb="select"] > div {
+
+    background-color: #FFFFFF !important;
+    color: #103E46 !important;
+    border-color: #BCDDE3 !important;
+    border-radius: 10px;
+}
+
+[data-baseweb="select"] input {
+    color: #103E46 !important;
+}
+
+[data-baseweb="select"] svg {
+    fill: #103E46 !important;
+}
+
+[data-baseweb="popover"],
+[data-baseweb="menu"],
+[role="listbox"],
+[role="option"] {
+
+    background-color: #FFFFFF !important;
+    color: #103E46 !important;
+}
+
+[role="option"]:hover,
+[role="option"][aria-selected="true"] {
+
+    background-color: #E6F4F5 !important;
+    color: #103E46 !important;
+}
+
+
+/* MULTISELECT TAGS */
+
+[data-baseweb="tag"] {
+    background-color: #D1F1E3 !important;
+    color: #103E46 !important;
+    border-radius: 6px;
+}
+
+
+/* WHITE INPUT FIELDS */
+
+[data-baseweb="input"],
+[data-baseweb="base-input"],
+[data-baseweb="textarea"] {
+
+    background-color: #FFFFFF !important;
+    color: #103E46 !important;
+    border-color: #BCDDE3 !important;
+}
+
+
+/* RECOMMENDATIONS */
+
+.recommendation {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 14px 0;
+    font-size: 15px;
+    color: #294958;
+    line-height: 1.5;
+}
+
+.recommendation-dot {
+    flex-shrink: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #53D6AD;
+    margin-top: 7px;
+}
+
+
+/* CLEANING PIPELINE */
+
+.pipeline-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    margin: 7px 0;
+    border: 1px solid #C9E2E6;
+    border-radius: 12px;
+    background: #FFFFFF;
+}
+
+.pipeline-status {
+    background: #E5F1F3;
+    color: #526E80;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.pipeline-status.completed {
+    background: #D1F1E3;
+    color: #176951;
+}
+
+
+/* WHITE DATA TABLES */
+
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+
+    background-color: #FFFFFF !important;
+    color: #103E46 !important;
+    border: 1px solid #BCDDE3;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+[data-testid="stDataFrame"] iframe {
+    border-radius: 12px;
+    background-color: #FFFFFF;
+}
+
+[data-testid="stTable"] table {
+    background-color: #FFFFFF !important;
+    color: #103E46 !important;
+}
+
+[data-testid="stTable"] th {
+    background-color: #EAF5F5 !important;
+    color: #103E46 !important;
+}
+
+[data-testid="stTable"] td {
+    background-color: #FFFFFF !important;
+    color: #103E46 !important;
+}
+
+
+/* TABS */
+
+[data-baseweb="tab-list"] {
+    gap: 12px;
+}
+
+[data-baseweb="tab"] {
+    padding: 10px 16px;
+    color: #526E80 !important;
+}
+
+[data-baseweb="tab"][aria-selected="true"] {
+    color: #103E46 !important;
+    font-weight: 600;
+}
+
+
+/* WHITE EXPANDERS */
+
+[data-testid="stExpander"] {
+    border-radius: 14px;
+    background: #FFFFFF !important;
+    border: 1px solid #BCDDE3 !important;
+}
+
+[data-testid="stExpander"] summary {
+    background-color: #FFFFFF !important;
+    color: #103E46 !important;
+}
+
+
+/* WHITE POPUP WINDOWS */
+
+[data-testid="stDialog"] [role="dialog"],
+[data-baseweb="modal"] [role="dialog"] {
+
+    background-color: #FFFFFF !important;
+    color: #103E46 !important;
+    border: 1px solid #BCDDE3;
+    border-radius: 22px;
+}
+
+
+/* HERO SECTION */
+
+.upload-hero {
+    text-align: center;
+    padding: 35px 12px 20px;
+}
+
+.upload-hero h1 {
+    font-size: 44px;
+    font-weight: 750;
+    margin-bottom: 8px;
+}
+
+.upload-hero p {
+    font-size: 17px;
+    color: #526E80;
+}
+
+
+/* FOOTER */
+
+.clean-footer {
+    text-align: center;
+    color: #76919C;
+    font-size: 12px;
+    padding-top: 18px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .block-container {
+        margin: 8px;
+        padding: 20px !important;
+        border-radius: 22px;
+    }
+
+    .brand-name {
+        font-size: 28px;
+    }
+
+    .brand-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .progress-track {
+        justify-content: center;
+    }
+
+    .progress-line {
+        width: 25px;
+    }
+
+    .upload-hero h1 {
+        font-size: 30px;
+    }
+
+    .pipeline-item {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
+/* CLEANSOURCE DATA PREVIEW TABLES */
+
+.data-preview {
+    width: 100%;
+    overflow-x: auto;
+    background: #FFFFFF;
+    border: 1px solid #BCDDE3;
+    border-radius: 12px;
+}
+
+.data-preview table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFFFF !important;
+    color: #103E46 !important;
+    font-size: 13px;
+    text-align: left;
+}
+
+.data-preview th {
+    background: #EAF5F5 !important;
+    color: #103E46 !important;
+    font-weight: 600;
+    padding: 12px 14px;
+    border-bottom: 1px solid #BCDDE3;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.data-preview td {
+    background: #FFFFFF !important;
+    color: #103E46 !important;
+    padding: 10px 14px;
+    border-bottom: 1px solid #E4EDF0;
+    white-space: nowrap;
+}
+
+.data-preview tr:last-child td {
+    border-bottom: none;
+}
+
+.data-preview tbody tr:hover td {
+    background: #F0FAF8 !important;
+}
+
