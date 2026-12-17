@@ -125,7 +125,7 @@ To contribute a change, fork the repository, create a feature branch, test your 
 ## Author
 
 **Ryan Lane**  
-Behavioral and Social Data Science @ The University of Texas at Austin
+Behavioral Data Science @ The University of Texas at Austin
 
 CleanSource is an independent student project exploring data analytics, statistical programming, and automation.
 
