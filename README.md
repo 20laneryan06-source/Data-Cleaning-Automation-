@@ -1,123 +1,108 @@
 # CleanSource
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-SQLite-4479A1?logo=sqlite)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas)
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-MVP%20Complete-359D8D)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**CleanSource is an automated data profiling, cleaning, and validation application designed to streamline the preparation of structured datasets across industries.**
+**Spend less time cleaning data and more time analyzing it.**
 
-## Overview
+CleanSource helps you identify data quality issues, explore statistical characteristics, and prepare structured datasets for analysis. Instead of writing repetitive cleaning scripts, upload a dataset, review suggested transformations, and compare the results through an interactive web application.
 
-Raw datasets often contain missing values, duplicate records, inconsistent formatting, incorrect data types, and potential statistical anomalies. CleanSource combines Python-based automation with an interactive web interface to help analysts identify these issues, select appropriate transformations, and evaluate their effects.
+CleanSource preserves your original dataset and gives you control over potentially destructive operations. It uses transparent, rule-based recommendations and runs locally without paid APIs.
 
-The application uses explainable, rule-based recommendations and preserves the original dataset. It requires no paid APIs or external AI services.
+## Who is CleanSource for?
 
-## Features
+CleanSource serves data analysts, researchers, students, and other professionals who work with structured data across business, finance, economics, and the social sciences. Use it to prepare a new dataset for exploratory analysis, identify common data quality issues, or document the transformations applied before beginning a larger analytical project.
 
-- **Multi-format ingestion:** CSV, Excel (.xlsx), JSON, and SQLite (.db, .sqlite, .sqlite3).
-- **Automated profiling:** Variable classification, missingness, duplicates, cardinality, descriptive statistics, skewness, and kurtosis.
-- **Statistical visualization:** Histograms, box plots, missing-value charts, and Pearson and Spearman correlation matrices.
-- **Cleaning recommendations:** Dataset-specific recommendations based on observed data characteristics.
-- **Configurable transformations:** Column name normalization, whitespace removal, numerical type conversion, duplicate removal, mean/median/mode imputation, and optional constant-column removal.
-- **Outlier analysis:** IQR and Z-score detection with options to flag, cap, or remove observations.
-- **Data validation:** Before-and-after quality metrics, statistical comparisons, and integrity warnings.
-- **Reporting and exports:** Cleaning logs, automatically generated executive summaries, cleaned CSV files, and Markdown/JSON reports.
+## Key features
 
-## Analytical Workflow
+- **Import datasets:** CSV, Excel (.xlsx), JSON, and SQLite (.db, .sqlite, .sqlite3).
+- **Explore data:** Preview records, identify variable types, calculate descriptive statistics, and visualize distributions, missing values, and correlations.
+- **Identify quality issues:** Detect missing values, duplicate records, constant variables, and potential outliers.
+- **Clean with control:** Standardize column names, trim whitespace, convert numerical types, resolve missing values, and optionally remove duplicate records or constant columns.
+- **Validate transformations:** Compare quality metrics and descriptive statistics before and after cleaning, and review integrity warnings.
+- **Export results:** Download cleaned CSV datasets and analytical reports in Markdown or JSON, including summaries and cleaning logs.
 
-| Stage | Functionality |
-|---|---|
-| **1. Import** | Upload a supported dataset or select a table from a SQLite database. |
-| **2. Profile** | Preview data, explore statistics and visualizations, and review cleaning recommendations. |
-| **3. Clean & Validate** | Configure and execute transformations, compare results, inspect warnings, and export the cleaned dataset and reports. |
-
-## Statistical Methodology
-
-| Method | Application |
-|---|---|
-| Descriptive statistics | Summarize central tendency, dispersion, and distribution characteristics. |
-| Skewness | Inform recommendations for mean versus median imputation. |
-| Interquartile range (IQR) | Flag observations outside the conventional 1.5 × IQR fences. |
-| Z-score | Identify observations exceeding a configurable standardized-distance threshold. |
-| Pearson and Spearman correlations | Explore linear and monotonic relationships between numerical variables. |
-| Data quality scoring | Compare completeness, uniqueness, and applicable string-formatting consistency. |
-
-## Technology Stack
-
-| Technology | Application |
-|---|---|
-| Python | Core automation and analytical logic |
-| SQLite / SQL | Database ingestion and querying |
-| Pandas | Data manipulation and transformations |
-| NumPy | Numerical computation |
-| SciPy | Statistical tooling |
-| Plotly | Interactive statistical visualizations |
-| Streamlit | Web application and session management |
-| HTML / CSS | Custom frontend styling |
-| OpenPyXL | Excel file support |
-| Git & GitHub | Version control and documentation |
-
-## Getting Started
+## Getting started
 
 ### Prerequisites
 
-- Python 3
-- Git (optional if downloading the repository as a ZIP)
+- Python 3 and pip.
+- Git (optional if downloading the repository as a ZIP).
+- A web browser.
 
-### Installation
+No account, API key, or paid subscription is required to run the application locally.
 
-Clone or download this repository, then open a terminal in the project directory.
+### Install CleanSource
+
+1. Clone this repository using the URL under GitHub's **Code** menu, or select **Download ZIP** and extract it.
+2. Open a terminal in the project directory.
+3. Install the required libraries:
 
 ```bash
 python -m pip install -r requirements.txt
+```
+
+### Configure and run CleanSource
+
+CleanSource includes a default Streamlit configuration; no additional configuration is required for normal use. To customize the theme, edit `.streamlit/config.toml`.
+
+Start the application from the project directory:
+
+```bash
 python -m streamlit run app.py
 ```
 
-On Windows, you can use the Python launcher instead:
+On Windows, substitute `py` for `python` in these commands if needed.
 
-```powershell
-py -m pip install -r requirements.txt
-py -m streamlit run app.py
-```
+Open the local URL shown in the terminal (typically http://localhost:8501). Press Ctrl+C in the terminal to stop the application.
 
-Open the local URL displayed in the terminal (typically http://localhost:8501).
+## How to use CleanSource
 
-## Project Architecture
+| Stage | What to do |
+|---|---|
+| **1. Import** | Upload a supported file. For SQLite databases, select the table you want to analyze. |
+| **2. Profile** | Review the dataset preview, descriptive statistics, visualizations, and cleaning recommendations. |
+| **3. Clean & validate** | Select the transformations to apply, run the cleaning program, and review the resulting quality metrics and integrity warnings. Download the cleaned dataset or analytical report. |
 
-```text
-.
-├── .streamlit/
-│   └── config.toml
-├── assets/
-│   └── styles.css
-├── src/
-│   ├── __init__.py
-│   ├── ingestion.py
-│   ├── profiler.py
-│   ├── cleaner.py
-│   ├── validator.py
-│   └── reporter.py
-├── tests/
-│   ├── test_cleaner.py
-│   ├── test_validator.py
-│   └── test_reporter.py
-├── app.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-└── LICENSE
-```
+Review recommendations before applying transformations, especially when removing records or filling missing values.
 
-The modular architecture separates the analytical engine from the frontend, making individual components easier to maintain and test.
+## Statistical methodology
+
+| Method | Purpose |
+|---|---|
+| Descriptive statistics | Summarize central tendency, variability, cardinality, skewness, and kurtosis. |
+| Mean, median, and mode imputation | Resolve selected missing values using an appropriate summary statistic. |
+| Interquartile range (IQR) and Z-score | Identify potential outliers and optionally flag, cap, or remove them. |
+| Pearson and Spearman correlations | Explore linear and monotonic relationships between numerical variables. |
+| Composite quality score | Compare completeness, uniqueness, and applicable string-formatting consistency. |
+
+CleanSource uses a modular analytical pipeline to separate ingestion, profiling, cleaning, validation, and reporting from the user interface.
+
+### Limitations
+
+- Automated recommendations cannot determine whether an observation is genuinely incorrect without domain knowledge.
+- Imputation, duplicate removal, and outlier treatment can introduce bias or alter distributions.
+- The composite quality score is a custom indicator, not a guarantee of data accuracy. Statistical comparisons are descriptive rather than formal significance tests.
+
+## Technology stack
+
+| Technology | Application |
+|---|---|
+| Python, Pandas, NumPy | Data manipulation and analytical automation |
+| SciPy | Statistical tooling |
+| SQLite / SQL | Database ingestion and querying |
+| Plotly | Interactive statistical visualizations |
+| Streamlit, HTML, CSS | Web interface and custom styling |
+| OpenPyXL | Excel file ingestion |
+| Git & GitHub | Version control and documentation |
 
 ## Testing
 
-The test scripts use synthetic datasets with known data quality issues to check transformations, original-data preservation, quality metrics, integrity warnings, and report serialization.
-
-From the project directory:
+Run the included synthetic-data test scripts from the project directory to check cleaning behavior, validation metrics, and report generation.
 
 ```bash
 python tests/test_cleaner.py
@@ -125,20 +110,29 @@ python tests/test_validator.py
 python tests/test_reporter.py
 ```
 
-## Methodological Limitations
+## Troubleshooting
 
-- Quality scores are custom, equally weighted indicators, not guarantees of data accuracy.
-- Cleaning recommendations are heuristics and should be reviewed in the context of the dataset.
-- Statistical outliers and duplicate rows may represent legitimate observations.
-- Imputation and row removal can alter distributions and introduce bias; the validation module highlights selected changes for review.
+| Issue | Solution |
+|---|---|
+| Python or Streamlit command not found | Verify Python is installed. On Windows, use `py -m streamlit run app.py`. |
+| Missing Python library | Install dependencies using the same Python interpreter you use to launch CleanSource. |
+| `No module named 'src'` | Run the app from the repository root and confirm the lowercase `src` folder is alongside `app.py`. |
+| Dataset fails to load | Verify the file is supported, readable, and nonempty. For SQLite, select a table containing records. |
+| Browser does not open | Open the local URL printed in the terminal manually. |
+
+## Contributing and support
+
+Open a GitHub issue to report a bug, request a feature, or ask a question. Include the file format, steps to reproduce the issue, and any relevant error messages. Use synthetic or anonymized data rather than sharing private datasets.
+
+To contribute a change, fork the repository, create a feature branch, test your changes, and submit a pull request describing what you improved.
 
 ## Author
 
 **Ryan Lane**  
 Behavioral and Social Data Science @ The University of Texas at Austin
 
-CleanSource is an independent student project exploring data analytics, statistical programming, automation, and software development.
+CleanSource is an independent student project exploring data analytics, statistical programming, and automation.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+CleanSource is open source under the [MIT License](LICENSE).
