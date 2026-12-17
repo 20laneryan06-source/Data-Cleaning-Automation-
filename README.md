@@ -100,10 +100,6 @@ CleanSource uses a modular analytical pipeline to separate ingestion, profiling,
 | OpenPyXL | Excel file ingestion |
 | Git & GitHub | Version control and documentation |
 
-## Testing
-
-Run the included synthetic-data test scripts from the project directory to check cleaning behavior, validation metrics, and report generation.
-
 ```bash
 python tests/test_cleaner.py
 python tests/test_validator.py
